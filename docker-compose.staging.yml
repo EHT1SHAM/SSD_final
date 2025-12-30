@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  library-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5000"  # Different port for staging
+    environment:
+      - FLASK_ENV=staging
+      - FLASK_APP=app.py
+      - DATABASE_URL=sqlite:///staging_library.db
+    volumes:
+      - ./data/staging:/app/data
+      - ./logs/staging:/app/logs
+    networks:
+      - staging-network
+    restart: unless-stopped
+
+networks:
+  staging-network:
+    driver: bridge

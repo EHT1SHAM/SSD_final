@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Members - Library Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1 class="h2">
+            <i class="fas fa-users"></i> Library Members
+        </h1>
+        <p class="text-muted">Manage your library members</p>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{{ url_for('add_member') }}" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> Add New Member
+        </a>
+    </div>
+</div>
+
+<!-- Search Bar -->
+<div class="row mb-4">
+    <div class="col-12">
+        <form method="GET" action="{{ url_for('members') }}">
+            <div class="input-group">
+                <input type="text" class="form-control" name="search" 
+                       placeholder="Search by name or email..." 
+                       value="{{ search }}">
+                <button class="btn btn-outline-secondary" type="submit">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                {% if search %}
+                <a href="{{ url_for('members') }}" class="btn btn-outline-danger">
+                    <i class="fas fa-times"></i> Clear
+                </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Members Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4>
+                    <i class="fas fa-list"></i> 
+                    Members List 
+                    <span class="badge bg-primary">{{ members|length }} members</span>
+                </h4>
+            </div>
+            <div class="card-body">
+                {% if members %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Member Since</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in members %}
+                                <tr>
+                                    <td>{{ member.id }}</td>
+                                    <td>
+                                        <strong>{{ member.name }}</strong>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:{{ member.email }}" class="text-decoration-none">
+                                            <i class="fas fa-envelope"></i> {{ member.email }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        {% if member.phone %}
+                                            <i class="fas fa-phone"></i> {{ member.phone }}
+                                        {% else %}
+                                            <span class="text-muted">N/A</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if member.address %}
+                                            <i class="fas fa-map-marker-alt"></i> {{ member.address }}
+                                        {% else %}
+                                            <span class="text-muted">N/A</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ member.membership_date.split(' ')[0] if member.membership_date else 'N/A' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-users fa-3x mb-3"></i>
+                        <h4>No Members Found</h4>
+                        {% if search %}
+                            <p>No members match your search criteria: <strong>"{{ search }}"</strong></p>
+                            <a href="{{ url_for('members') }}" class="btn btn-primary">View All Members</a>
+                        {% else %}
+                            <p>Start building your member base by adding your first member!</p>
+                            <a href="{{ url_for('add_member') }}" class="btn btn-primary">Add Your First Member</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

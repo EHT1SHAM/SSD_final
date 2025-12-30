@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Add Book - Library Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="h2">
+            <i class="fas fa-plus"></i> Add New Book
+        </h1>
+        <p class="text-muted">Add a new book to your library collection</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-book"></i> Book Information</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_book') }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="title" class="form-label">
+                                <i class="fas fa-heading"></i> Book Title *
+                            </label>
+                            <input type="text" class="form-control" id="title" name="title" 
+                                   placeholder="Enter book title" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="author" class="form-label">
+                                <i class="fas fa-user"></i> Author *
+                            </label>
+                            <input type="text" class="form-control" id="author" name="author" 
+                                   placeholder="Enter author name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="isbn" class="form-label">
+                                <i class="fas fa-barcode"></i> ISBN
+                            </label>
+                            <input type="text" class="form-control" id="isbn" name="isbn" 
+                                   placeholder="Enter ISBN (optional)">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="genre" class="form-label">
+                                <i class="fas fa-tags"></i> Genre
+                            </label>
+                            <select class="form-select" id="genre" name="genre">
+                                <option value="">Select genre (optional)</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science Fiction">Science Fiction</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Mystery">Mystery</option>
+                                <option value="Thriller">Thriller</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Biography">Biography</option>
+                                <option value="History">History</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Self-Help">Self-Help</option>
+                                <option value="Education">Education</option>
+                                <option value="Children">Children</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="publication_year" class="form-label">
+                                <i class="fas fa-calendar"></i> Publication Year
+                            </label>
+                            <input type="number" class="form-control" id="publication_year" name="publication_year" 
+                                   placeholder="Enter publication year" min="1000" max="2024">
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('books') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Add Book
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4 text-center">
+            <small class="text-muted">
+                <i class="fas fa-info-circle"></i>
+                Fields marked with * are required
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}
